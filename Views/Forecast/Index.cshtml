@@ -1,0 +1,28 @@
+﻿<h1>Stargazing Forecast</h1>
+
+<p>Enter a city to view upcoming nighttime weather conditions.</p>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Error
+    </div>
+}
+
+<form asp-action="Results" method="post">
+
+    <div class="mb-3">
+        <label>City</label>
+
+        <input type="text"
+               name="city"
+               class="form-control"
+               placeholder="Enter a city"
+               required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Get Forecast
+    </button>
+
+</form>

@@ -1,0 +1,75 @@
+﻿@model WeatherData
+
+<h1>Nighttime Forecast</h1>
+
+<div class="card p-4">
+
+    <h2>@Model.City</h2>
+
+    <p>
+        <strong>Forecast Date:</strong>
+        @Model.ForecastDate.ToShortDateString()
+    </p>
+
+    <p>
+        <strong>Temperature:</strong>
+        @Model.Temperature °@Model.TemperatureUnit
+    </p>
+
+    <p>
+        <strong>Weather Conditions:</strong>
+        @Model.WeatherCondition
+    </p>
+
+    <p>
+        <strong>Wind Speed:</strong>
+        @Model.WindSpeed @Model.WindSpeedUnit
+    </p>
+
+    <p>
+        <strong>Precipitation Probability:</strong>
+        @(Model.PrecipitationProbability.HasValue
+            ? Model.PrecipitationProbability.Value + "%"
+            : "Unavailable")
+    </p>
+
+    <p>
+        <strong>Cloud Cover:</strong>
+        @(Model.CloudCover.HasValue
+            ? Model.CloudCover.Value + "%"
+            : "Unavailable")
+    </p>
+
+    <p>
+        <strong>Humidity:</strong>
+        @(Model.Humidity.HasValue
+            ? Model.Humidity.Value + "%"
+            : "Unavailable")
+    </p>
+
+    <hr />
+
+    <h3>Stargazing Suitability</h3>
+
+    <p>
+        <strong>Rating:</strong> @ViewBag.Suitability
+    </p>
+
+    <hr />
+
+    <h3>Recommended Equipment</h3>
+
+    <p>Based on your forecast conditions:</p>
+
+    <ul>
+        @foreach (var recommendation in ViewBag.Recommendations)
+        {
+            <li>@recommendation</li>
+        }
+    </ul>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Search Again
+    </a>
+
+</div>

@@ -1,0 +1,37 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="zenith-hero">
+
+    <div class="hero-label">YOUR NIGHT SKY COMPANION</div>
+
+    <h1 class="hero-title">ZENITH</h1>
+
+    <p class="hero-description">
+        Explore the night sky. Plan your observations,
+        discover favorable weather conditions, and find
+        the right equipment for your next adventure.
+    </p>
+
+    <div class="hero-actions">
+
+        <a asp-controller="Forecast"
+           asp-action="Index"
+           class="btn btn-primary">
+            Check Forecast
+        </a>
+
+        <a asp-controller="Observation"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            My Observations
+        </a>
+
+    </div>
+
+    <p class="hero-source">
+        Powered by NOAA National Weather Service
+    </p>
+
+</div>

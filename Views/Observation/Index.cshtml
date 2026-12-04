@@ -1,0 +1,99 @@
+﻿@model List<Observation>
+
+<h1>Observations</h1>
+
+<div class="container">
+    <div class="text-end">
+        <a asp-controller="Observation" asp-action="Create"
+           class="btn btn-primary">Create New Observation</a>
+    </div>
+</div>
+
+<form asp-action="Index" method="get">
+
+    <div class="row mb-3">
+
+        <div class="col-md-3">
+            <label>Keyword</label>
+            <input type="text" name="searchTerm"
+                   value="@ViewData["searchTerm"]"
+                   class="form-control"
+                   placeholder="Search by keyword" />
+        </div>
+
+        <div class="col-md-3">
+            <label>City</label>
+            <input type="text" name="city"
+                   value="@ViewData["city"]"
+                   class="form-control"
+                   placeholder="Search by city" />
+        </div>
+
+        <div class="col-md-3">
+            <label>Observation Type</label>
+            <input type="text" name="observationType"
+                   value="@ViewData["observationType"]"
+                   class="form-control"
+                   placeholder="Observation type" />
+        </div>
+
+        <div class="col-md-3">
+            <label>Observation Date</label>
+            <input type="date" name="observationDate"
+                   value="@ViewData["observationDate"]"
+                   class="form-control" />
+        </div>
+
+    </div>
+
+    <div class="mb-3">
+        <button type="submit" class="btn btn-primary">
+            Search
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Clear
+        </a>
+    </div>
+
+</form>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>City</th>
+            <th>State</th>
+            <th>Date</th>
+            <th>Observation Type</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var obs in Model)
+        {
+            <tr>
+                <td>@obs.Name</td>
+                <td>@obs.City</td>
+                <td>@obs.State</td>
+                <td>@obs.ObservationDate.ToShortDateString()</td>
+                <td>@obs.ObservationType</td>
+                <td>@obs.Description</td>
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@obs.ObservationId"
+                       class="btn btn-primary">
+                        Edit
+                    </a>
+                    <a asp-action="Delete"
+                       asp-route-id="@obs.ObservationId"
+                       class="btn btn-danger">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
